@@ -1,0 +1,14 @@
+[project]
+name = "2026-04-06-ollama-api-python"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "ollama>=0.6.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spinner", "src/async_demo", "src/main.py"]
+
+
