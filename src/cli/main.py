@@ -1,7 +1,7 @@
 from typing import Iterator
 from ollama import ListResponse, ProgressResponse, chat
 import ollama
-from core.config import settings
+from src.core.config import settings
 
 from src.spinner.spinner import Spinner
 
