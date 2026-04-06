@@ -2,12 +2,8 @@ from ollama import AsyncClient
 import asyncio
 
 import ollama
-
-from spinner.spinner import AsyncSpinner
-
-# MODEL_NAME = "gemma4:e2b"
-MODEL_NAME = "lfm2.5-thinking:1.2b"
-
+from aioconsole import aprint
+from src.spinner.spinner import AsyncSpinner
 
 async def main():
     try:
@@ -17,12 +13,12 @@ async def main():
             spinner.start()
             first_chunk = True
             async for part in await AsyncClient().chat(
-                model=MODEL_NAME, messages=messages, stream=True
+                model="lfm2.5-thinking:1.2b", messages=messages, stream=True
             ):
                 if first_chunk:
                     await spinner.stop()
                     first_chunk = False
-                print(part.message.content, end="", flush=True)
+                await aprint(part.message.content, end="", flush=True)
     except ollama.ResponseError as e:
         print("Error:", e.error)
 

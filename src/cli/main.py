@@ -1,26 +1,27 @@
 from typing import Iterator
 from ollama import ListResponse, ProgressResponse, chat
 import ollama
+from core.config import settings
 
-from spinner.spinner import Spinner
-
-# MODEL_NAME = "gemma4:e2b"
-MODEL_NAME = "lfm2.5-thinking:1.2b"
+from src.spinner.spinner import Spinner
 
 
 def main():
     with Spinner(interval_sec=0.2) as spinner:
         try:
-            ensure_model_available(model_name=MODEL_NAME)
+            ensure_model_available(model_name=settings.model_name)
             stream = chat(
-                model=MODEL_NAME,
+                model=settings.model_name,
                 messages=[{"role": "user", "content": "Why is the sky blue?"}],
                 stream=True,
             )
 
             spinner.start()
+            first_chunk = True
             for chunk in stream:
-                spinner.stop()
+                if first_chunk:
+                    spinner.stop()
+                    first_chunk = False
                 print(chunk.message.content, end="", flush=True)
         except ollama.ResponseError as e:
             print("Error: ", e.error)
