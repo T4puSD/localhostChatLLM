@@ -17,7 +17,7 @@ async def generate(messages: list[dict[str, str]]) -> str:
             async for part in await AsyncClient().chat(
                 model="lfm2.5-thinking:1.2b", messages=messages, stream=True
             ):
-                if first_chunk:
+                if part.message.content and first_chunk:
                     await spinner.stop()
                     first_chunk = False
                 if part.message.content:
@@ -57,5 +57,9 @@ async def main():
         messagse.append({"role": "assistant", "content": response})
 
 
-if __name__ == "__main__":
+def _main():
     asyncio.run(main())
+
+
+if __name__ == "__main__":
+    _main()

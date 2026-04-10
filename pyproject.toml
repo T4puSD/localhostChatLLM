@@ -1,7 +1,7 @@
 [project]
-name = "2026-04-06-ollama-api-python"
+name = "ollama-chat"
 version = "0.1.0"
-description = "Add your description here"
+description = "Ollama chat with custom spinner implementations"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -11,11 +11,15 @@ dependencies = [
     "pydantic-settings>=2.13.1",
 ]
 
+[project.scripts]
+cli = "src.cli.main:main"
+async-demo = "src.async_demo.main:_main"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-    packages = ["src/"]
+packages = ["src/"]
 
 
